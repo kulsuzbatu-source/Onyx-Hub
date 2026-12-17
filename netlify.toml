@@ -1,0 +1,6 @@
+# Onyx Hub is a plain HTML/CSS/JavaScript site (no framework, no package
+# manager, no build step). Netlify publishes the files from the repository
+# root as they are.
+[build]
+  publish = "."
+  command = ""
