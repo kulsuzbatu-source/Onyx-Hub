@@ -3,7 +3,7 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 /**
- * ONYX HUB — FIREBASE SPARK PLAN KONFİGÜRASYONU
+ * VOX HUB — FIREBASE SPARK PLAN KONFİGÜRASYONU
  * ------------------------------------------------
  * Kendi Firebase projenizin web uygulama yapılandırmasını aşağıdaki alana yapıştırın.
  * Firebase Storage kullanılmaz; medya akışları WebRTC (P2P) üzerinden gerçekleşir.

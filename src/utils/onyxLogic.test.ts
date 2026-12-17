@@ -10,6 +10,7 @@ import {
   calculateLocalStorageBytes,
   formatBytes,
   getIceServersConfig,
+  buildShareUrl,
 } from './onyxLogic';
 
 test('parseYoutubeVideoId parses watch, short, embed, and raw video IDs', () => {
@@ -74,4 +75,9 @@ test('getIceServersConfig includes Google STUN and optional Metered.ca TURN serv
   const withTurn = getIceServersConfig('user1', 'pass1');
   assert.equal(withTurn.length, 6);
   assert.equal(withTurn[3].username, 'user1');
+});
+
+test('buildShareUrl builds production Vox Hub URLs', () => {
+  assert.equal(buildShareUrl('/admin-x9k2'), 'https://vox-hub-wine.vercel.app/admin-x9k2');
+  assert.equal(buildShareUrl('?room=abc'), 'https://vox-hub-wine.vercel.app/?room=abc');
 });

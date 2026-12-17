@@ -214,7 +214,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="flex items-center gap-2.5 min-w-0">
           <OnyxLogo size={32} className="shrink-0" />
           <span className="font-display text-base sm:text-lg font-bold text-amber-950 dark:text-white truncate">
-            Onyx Hub Yönetim
+            Vox Hub Yönetim
           </span>
         </div>
 

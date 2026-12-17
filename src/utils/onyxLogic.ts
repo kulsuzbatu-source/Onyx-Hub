@@ -1,7 +1,13 @@
 import type { QuotaStats } from '../types';
 
+export const APP_BASE_URL = 'https://vox-hub-wine.vercel.app';
 export const DM_MESSAGE_CAP = 75;
 export const ADMIN_DEFAULT_PIN = '2008';
+
+export function buildShareUrl(pathAndQuery: string): string {
+  const normalized = pathAndQuery.startsWith('/') ? pathAndQuery : `/${pathAndQuery}`;
+  return `${APP_BASE_URL}${normalized}`;
+}
 
 export function parseYoutubeVideoId(input: string): string | null {
   const trimmed = input.trim();

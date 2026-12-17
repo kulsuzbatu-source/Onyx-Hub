@@ -182,7 +182,7 @@ export default function App() {
     return (
       <div className="onyx-canvas min-h-screen flex items-center justify-center">
         <div className="onyx-glass rounded-2xl px-6 py-4 text-sm font-medium text-amber-950 dark:text-slate-200">
-          Onyx Hub yükleniyor...
+          Vox Hub yükleniyor...
         </div>
       </div>
     );

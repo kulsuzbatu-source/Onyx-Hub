@@ -9,6 +9,7 @@ import {
   registerWithEmail,
   mapFirebaseErrorToTurkish,
 } from '../services/firestoreService';
+import { buildShareUrl } from '../utils/onyxLogic';
 
 interface AuthScreenProps {
   theme: ThemeMode;
@@ -63,7 +64,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ theme, onToggleTheme }) 
   };
 
   const handleCopyAdminLink = async () => {
-    const adminUrl = `${window.location.origin}/admin-x9k2`;
+    const adminUrl = buildShareUrl('/admin-x9k2');
     try {
       await navigator.clipboard.writeText(adminUrl);
     } catch {
@@ -86,7 +87,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ theme, onToggleTheme }) 
         <div className="flex items-center gap-3 shrink-0">
           <OnyxLogo size={36} />
           <span className="font-display text-lg font-bold tracking-tight text-amber-950 dark:text-slate-100 whitespace-nowrap">
-            Onyx Hub
+            Vox Hub
           </span>
         </div>
 
@@ -295,7 +296,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ theme, onToggleTheme }) 
 
       {/* Footer with discreet Admin link */}
       <footer className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 text-xs text-amber-900/55 dark:text-slate-500">
-        <span>Onyx Hub · Sıfır Medya Depolama Mimarisi</span>
+        <span>Vox Hub · Sıfır Medya Depolama Mimarisi</span>
         <div className="flex items-center gap-3">
           {adminCopied && (
             <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">

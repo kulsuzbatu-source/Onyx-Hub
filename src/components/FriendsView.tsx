@@ -18,6 +18,7 @@ import {
   sendFriendRequest,
   mapFirebaseErrorToTurkish,
 } from '../services/firestoreService';
+import { buildShareUrl } from '../utils/onyxLogic';
 import { UserAvatar } from './UserAvatar';
 
 interface FriendsViewProps {
@@ -46,9 +47,9 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [copiedInvite, setCopiedInvite] = useState(false);
 
-  const inviteUrl = `${window.location.origin}/?add=${encodeURIComponent(
-    `${currentUser.username}#${currentUser.tag}`
-  )}`;
+  const inviteUrl = buildShareUrl(
+    `/?add=${encodeURIComponent(`${currentUser.username}#${currentUser.tag}`)}`
+  );
 
   const handleCopyInvite = async () => {
     await navigator.clipboard.writeText(inviteUrl).catch(() => {});
@@ -195,7 +196,7 @@ export const FriendsView: React.FC<FriendsViewProps> = ({
                         <span className="font-mono text-xs opacity-60 ml-1">#{friend.tag}</span>
                       </p>
                       <p className="text-xs text-amber-900/65 dark:text-slate-400 truncate">
-                        {friend.bio || 'Onyx Hub üyesi'}
+                        {friend.bio || 'Vox Hub üyesi'}
                       </p>
                     </div>
                   </div>

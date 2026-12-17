@@ -41,7 +41,7 @@ import {
   mapFirebaseErrorToTurkish,
 } from '../services/firestoreService';
 import { WebRTCRoomSession, type PeerStreamEntry } from '../services/webrtcService';
-import { parseYoutubeVideoId } from '../utils/onyxLogic';
+import { buildShareUrl, parseYoutubeVideoId } from '../utils/onyxLogic';
 import { MiniGamesStage } from './MiniGamesStage';
 import { UserAvatar } from './UserAvatar';
 
@@ -487,7 +487,7 @@ const ActiveRoomStage: React.FC<ActiveRoomStageProps> = ({
   };
 
   const handleCopyInvite = async () => {
-    const url = `${window.location.origin}/?room=${roomId}`;
+    const url = buildShareUrl(`/?room=${roomId}`);
     await navigator.clipboard.writeText(url).catch(() => {});
     setCopiedInvite(true);
     window.setTimeout(() => setCopiedInvite(false), 2500);

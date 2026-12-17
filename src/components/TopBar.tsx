@@ -28,7 +28,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <OnyxLogo size={30} />
           <span className="font-display text-base sm:text-lg font-bold tracking-tight text-amber-950 dark:text-slate-100 whitespace-nowrap">
-            Onyx Hub
+            Vox Hub
           </span>
         </div>
 

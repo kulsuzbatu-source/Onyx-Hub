@@ -77,7 +77,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const handleSaveBio = async () => {
     setError(null);
     try {
-      await updateUserProfile(currentUser.uid, { bio: bioInput.trim() || 'Onyx Hub kullanıcısı' });
+      await updateUserProfile(currentUser.uid, { bio: bioInput.trim() || 'Vox Hub kullanıcısı' });
       setEditingBio(false);
       setFeedback('Durum yazısı güncellendi.');
     } catch (err) {
